@@ -1,1 +1,36 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Algorithms and Data Structures | Dominick Griggs</title><link rel="stylesheet" href="style.css"></head><body><header><h1>Dominick Griggs</h1><div>Computer Science ePortfolio</div><nav aria-label="Portfolio navigation"> <a href="index.html">Home</a> <a href="software.html">Software Design and Engineering</a> <a href="algorithms.html">Algorithms and Data Structures</a> <a href="databases.html">Databases</a> </nav></header><main><h2>Algorithms and Data Structures</h2><div class="links"><a href="artifacts/algorithms/original.zip">Original source and assets</a><a href="artifacts/algorithms/enhanced.zip">Enhanced source and assets</a></div><p>For this milestone, I chose my 3D Scene project from CS 330, which I originally completed in April 2026. I used C++ and OpenGL to create a desk setup with a keyboard, monitor, stand, and speakers. The project includes textures, lighting, and camera controls that allow the user to move around the scene.</p><h3>Why I Chose This Project</h3><p>I chose this project because it gave me a chance to focus on how a program processes information rather than just how it looks. The original rendering function submits 41 mesh draw calls each frame, even when objects are outside the camera view. The enhanced version stores object information in vectors and organizes those vectors in a map based on spatial location. It checks the bounds of each group against the camera view before checking individual objects. This allows the program to skip boxes that are completely outside the view. The torus remains visible to the rendering process because its exact mesh bounds are not available.</p><p>I also added a draw call counter and a way to temporarily disable culling using the C key. This makes it possible to compare the two approaches at the same camera position. The standalone visibility test passed 13 checks, although the full graphics application still needs to be rebuilt and tested with the original course libraries.</p><h3>Course Outcomes</h3><p>This enhancement makes progress toward the outcome I identified in Module One about designing and evaluating solutions using algorithms and data structures. The spatial map and visibility checks demonstrate how organizing information can reduce unnecessary work. There is a tradeoff because the checks themselves take processing time, especially in a small scene. A reduction in draw calls does not necessarily mean a higher frame rate. My outcome coverage plan remains the same, with the database enhancement still planned for the Contact Service project.</p><h3>Reflection</h3><p>The biggest lesson from this enhancement is that improving performance involves more than simply removing lines of code. The camera can move and switch projection modes, so visibility needs to be evaluated using the current view and projection matrices. Another challenge is making sure an object that is partially visible does not disappear. Testing the boundaries of the camera view helps address that problem. I also learned why it is important to distinguish between testing an algorithm and testing an entire application. The missing external dependencies prevent a complete graphics test in the current environment. Before publishing the project, I want to verify the visual results and compare the draw counts in the original Visual Studio setup.</p></main><footer>ChatGPT assisted with code enhancement, test preparation, narrative drafting, and portfolio organization. The work should be reviewed and understood before submission.</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Algorithms and Data Structures | Dominick Griggs</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<header>
+<h1>Dominick Griggs</h1>
+<div>Computer Science ePortfolio</div>
+<nav aria-label="Portfolio navigation">
+<a href="index.html">Home</a>
+<a href="software.html">Software Design and Engineering</a>
+<a href="algorithms.html">Algorithms and Data Structures</a>
+<a href="databases.html">Databases</a>
+</nav>
+</header>
+<main>
+<h2>Algorithms and Data Structures</h2>
+<div class="links">
+<a href="artifacts/algorithms/original.zip">Original source and assets</a>
+<a href="artifacts/algorithms/enhanced.zip">Enhanced source and assets</a>
+</div>
+<p>For this milestone, I chose my 3D Scene project from CS 330, which I originally completed in April 2026. I used C++ and OpenGL to create a desk setup with a keyboard, monitor, stand, and speakers. The project includes textures, lighting, and camera controls that allow the user to move around the scene.</p>
+<h3>Why I Chose This Project</h3>
+<p>I chose this project because it gave me a chance to focus on how a program processes information rather than just how it looks. The original rendering function submits 41 mesh draw calls each frame, even when objects are outside the camera view. The enhanced version stores object information in vectors and organizes those vectors in a map based on spatial location. It checks the bounds of each group against the camera view before checking individual objects. This allows the program to skip boxes that are completely outside the view. The torus remains visible to the rendering process because its exact mesh bounds are not available.</p>
+<p>I also added a draw call counter and a way to temporarily disable culling using the C key. This makes it possible to compare the two approaches at the same camera position. The standalone visibility test passed 13 checks, although the full graphics application still needs to be rebuilt and tested with the original course libraries.</p>
+<h3>Course Outcomes</h3>
+<p>This enhancement makes progress toward the outcome I identified in Module One about designing and evaluating solutions using algorithms and data structures. The spatial map and visibility checks demonstrate how organizing information can reduce unnecessary work. There is a tradeoff because the checks themselves take processing time, especially in a small scene. A reduction in draw calls does not necessarily mean a higher frame rate. My outcome coverage plan remains the same, with the database enhancement still planned for the Contact Service project.</p>
+<h3>Reflection</h3>
+<p>The biggest lesson from this enhancement is that improving performance involves more than simply removing lines of code. The camera can move and switch projection modes, so visibility needs to be evaluated using the current view and projection matrices. Another challenge is making sure an object that is partially visible does not disappear. Testing the boundaries of the camera view helps address that problem. I also learned why it is important to distinguish between testing an algorithm and testing an entire application. The missing external dependencies prevent a complete graphics test in the current environment. Before publishing the project, I want to verify the visual results and compare the draw counts in the original Visual Studio setup.</p>
+</main>
+</body>
+</html>
